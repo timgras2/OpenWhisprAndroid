@@ -54,7 +54,7 @@ class GroqApiClient(private val apiKey: String) {
             }
 
             val json = JSONObject(response.body!!.string())
-            Result.success(json.getString("text"))
+            Result.success(json.getString("text").trim())
         } catch (e: Exception) {
             Result.failure(e)
         }
